@@ -117,6 +117,33 @@ Notes:
 - [[Graphics]] for 2D and live loop
 - [[3D-Graphics]] for wireframe projection and cubes
 
+## 3D Quick Reference
+
+High-use `gx3d` calls:
+- `gx3d.reset()`
+- `gx3d.camera(x, y, z)`
+- `gx3d.camera_move(dx, dy, dz)`
+- `gx3d.clip(near, far)`
+- `gx3d.fov(fov)`
+- `gx3d.rotate(rx, ry, rz)`
+- `gx3d.rotate_add(drx, dry, drz)`
+- `gx3d.translate(x, y, z)`
+- `gx3d.point(...)`
+- `gx3d.line(...)`
+- `gx3d.cube(...)`
+- `gx3d.cuboid(...)`
+- `gx3d.axis(len)`
+- `gx3d.grid(size, step, y)`
+
+Recommended render order:
+1. `gfx.poll()`
+2. input handling
+3. `gfx.clear(...)`
+4. set `gx3d` transforms
+5. draw `gx3d` primitives
+6. `gfx.present()`
+7. `time.sleep_ms(16)`
+
 ## Common Workflows
 
 ### Run live demo

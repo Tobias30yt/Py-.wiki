@@ -40,6 +40,16 @@ See keycode reference in [[Extras]].
 - `gfx.rect_outline(x, y, w, h, r, g, b)`
 - `gfx.circle(x, y, radius, r, g, b)`
 
+### Sprites (PNG/JPEG)
+
+- `gfx.load_sprite("assets/player.png")` -> returns sprite id
+- `gfx.draw_sprite(id, x, y)`
+- `gfx.draw_sprite_scaled(id, x, y, w, h)`
+
+Notes:
+- supports PNG/JPEG decode on Windows runtime path
+- alpha channel is blended for transparent PNGs
+
 All colors are clamped to `0..255`.
 
 ### Export
@@ -80,6 +90,7 @@ end
 - `examples/graphics.pypp`
 - `examples/pong_live.pypp`
 - `examples/pong_game.pypp` (frame export style)
+- `examples/sprite_demo.pypp`
 
 Back: [[Home]]  
 Next: [[3D-Graphics]]  

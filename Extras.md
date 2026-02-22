@@ -43,6 +43,27 @@ git tag v0.4.0
 git push origin v0.4.0
 ```
 
+## VS Code Extension
+
+The repository includes a language support extension scaffold:
+- `extensions/pypp-vscode`
+
+Features:
+- syntax highlighting for `.pypp`
+- snippets for `import`, object literals, `gfx` loops, `gx3d` setup
+- language config for comments/brackets/folding
+
+Package and install:
+
+```powershell
+cd extensions/pypp-vscode
+npm i -g @vscode/vsce
+vsce package
+```
+
+Then in VS Code:
+- Extensions -> `...` -> `Install from VSIX...`
+
 ## Troubleshooting
 
 ### `Unknown function: ...`
