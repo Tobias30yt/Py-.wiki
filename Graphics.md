@@ -38,5 +38,5 @@ while gfx.closed() == 0:
 end
 ```
 
-Back: [[Start]]  
+Back: [[Home]]  
 Next: [[3D-Graphics]]
