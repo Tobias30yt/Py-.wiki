@@ -1,27 +1,42 @@
-# py++ Wiki Start
+# Graphics (`gfx`)
 
-Welcome to the `py++` wiki.
+`gfx` is the 2D graphics module in `py++`.
 
-This project is a compiled language/runtime with:
-- bytecode + VM execution
-- live 2D graphics (`gfx`)
-- basic 3D wireframe rendering (`gx3d`)
-- module imports and object literals
-- standalone EXE packaging
+## Core Window/Loop API
 
-## Pages
+- `gfx.window(w, h, "title")`
+- `gfx.poll()`
+- `gfx.present()`
+- `gfx.closed()`
+- `gfx.close()`
+- `gfx.key_down(keycode)`
 
-- [[Graphics]]
-- [[3D-Graphics]]
-- [[Documentation]]
-- [[Extras]]
+## Drawing API
 
-## Quick Start
+- `gfx.clear(r, g, b)`
+- `gfx.pixel(x, y, r, g, b)`
+- `gfx.line(x1, y1, x2, y2, r, g, b)`
+- `gfx.rect(x, y, w, h, r, g, b)`
+- `gfx.rect_outline(x, y, w, h, r, g, b)`
+- `gfx.circle(x, y, radius, r, g, b)`
 
-```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release
-.\build\Release\pypp.exe run examples\pong_live.pypp
+## Image Export
+
+- `gfx.save("file.ppm")`
+- `gfx.save_frame("prefix", frame_index)`
+
+## Example Loop
+
+```pypp
+gfx.window(640, 360, "demo")
+while gfx.closed() == 0:
+  gfx.poll()
+  gfx.clear(10, 14, 24)
+  gfx.rect(50, 50, 120, 60, 255, 120, 80)
+  gfx.present()
+  time.sleep_ms(16)
+end
 ```
 
-Next: [[Documentation]]
+Back: [[Start]]  
+Next: [[3D-Graphics]]
