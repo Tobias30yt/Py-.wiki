@@ -1,17 +1,37 @@
 # Graphics (`gfx`)
 
-`gfx` is the 2D graphics module in `py++`.
+`gfx` is the 2D rendering module for `py++`.
 
-## Core Window/Loop API
+It supports:
+- offscreen rendering + image export
+- live window rendering with keyboard input
+- basic draw primitives for games/tools
 
+## API Reference
+
+### Initialization and Frame Lifecycle
+
+- `gfx.open(w, h)`
+  - Creates an offscreen surface (no window)
 - `gfx.window(w, h, "title")`
+  - Creates a live window + render target
 - `gfx.poll()`
+  - Processes window/input events
 - `gfx.present()`
+  - Displays current framebuffer in the window
 - `gfx.closed()`
+  - Returns `1` if window is closed, else `0`
 - `gfx.close()`
-- `gfx.key_down(keycode)`
+  - Closes active window
 
-## Drawing API
+### Input
+
+- `gfx.key_down(keycode)`
+  - Returns `1` while key is pressed, else `0`
+
+See keycode reference in [[Extras]].
+
+### Drawing
 
 - `gfx.clear(r, g, b)`
 - `gfx.pixel(x, y, r, g, b)`
@@ -20,23 +40,47 @@
 - `gfx.rect_outline(x, y, w, h, r, g, b)`
 - `gfx.circle(x, y, radius, r, g, b)`
 
-## Image Export
+All colors are clamped to `0..255`.
+
+### Export
 
 - `gfx.save("file.ppm")`
+  - Saves current frame as a PPM image
 - `gfx.save_frame("prefix", frame_index)`
+  - Saves as `prefix_0000.ppm`, `prefix_0001.ppm`, ...
 
-## Example Loop
+## Typical Live Game Loop
 
 ```pypp
 gfx.window(640, 360, "demo")
+
 while gfx.closed() == 0:
   gfx.poll()
+
+  if gfx.key_down(27) == 1:
+    gfx.close()
+  end
+
   gfx.clear(10, 14, 24)
   gfx.rect(50, 50, 120, 60, 255, 120, 80)
+  gfx.circle(200, 120, 20, 200, 255, 120)
   gfx.present()
   time.sleep_ms(16)
 end
 ```
 
+## Performance Notes
+
+- Minimize overdraw in inner loops.
+- Prefer primitive calls over many per-pixel scripts where possible.
+- Use `time.sleep_ms(16)` for ~60 FPS pacing.
+
+## Example Files
+
+- `examples/graphics.pypp`
+- `examples/pong_live.pypp`
+- `examples/pong_game.pypp` (frame export style)
+
 Back: [[Home]]  
-Next: [[3D-Graphics]]
+Next: [[3D-Graphics]]  
+See also: [[Documentation]]
